@@ -1,0 +1,131 @@
+:root {
+  --gold-500: hsl(31, 77%, 52%);
+  --cyan-800: hsl(184, 100%, 22%);
+  --green-950: hsl(179, 100%, 13%);
+  --white-75: hsla(0, 0%, 100%, 0.75);
+  --gray-100: hsl(0, 0%, 95%);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  padding: 5.5rem 1.5rem 4rem;
+  font-family: "Lexend Deca", sans-serif;
+  font-size: 15px;
+  background-color: var(--gray-100);
+  display: grid;
+  place-items: center;
+  gap: 1.5rem;
+}
+
+.cards {
+  width: min(920px, 100%);
+  border-radius: 0.6rem;
+  overflow: hidden;
+  display: grid;
+}
+
+.card {
+  padding: 3rem 2.8rem;
+  color: var(--white-75);
+}
+
+.card img {
+  width: 64px;
+  height: auto;
+  margin-bottom: 2rem;
+}
+
+.card h1,
+.card h2 {
+  margin: 0;
+  font-family: "Big Shoulders Display", cursive;
+  font-size: 2.4rem;
+  color: var(--gray-100);
+  text-transform: uppercase;
+}
+
+.card p {
+  margin: 1.6rem 0 1.8rem;
+  line-height: 1.7;
+}
+
+.card-link {
+  display: inline-block;
+  margin-top: 0.5rem;
+  padding: 0.85rem 1.95rem;
+  border: 2px solid transparent;
+  border-radius: 999px;
+  background-color: var(--gray-100);
+  text-decoration: none;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.card .card-link:hover,
+.card .card-link:focus-visible {
+  background-color: transparent;
+  color: var(--white-75);
+  border-color: var(--white-75);
+}
+
+.card-sedan {
+  background-color: var(--gold-500);
+}
+
+.card-suv {
+  background-color: var(--cyan-800);
+}
+
+.card-luxury {
+  background-color: var(--green-950);
+}
+
+.card-sedan .card-link {
+  color: var(--gold-500);
+}
+
+.card-suv .card-link {
+  color: var(--cyan-800);
+}
+
+.card-luxury .card-link {
+  color: var(--green-950);
+}
+
+.attribution {
+  font-size: 12px;
+  text-align: center;
+  color: hsl(228, 12%, 22%);
+}
+
+.attribution a {
+  color: hsl(228, 45%, 44%);
+}
+
+@media (min-width: 900px) {
+  body {
+    padding: 2rem 1.5rem;
+  }
+
+  .cards {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .card {
+    padding: 3rem 2.9rem;
+    min-height: 500px;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .card p {
+    margin-bottom: auto;
+    padding-bottom: 5rem;
+  }
+}
